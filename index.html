@@ -1,0 +1,1843 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BERKAH WINDUSARI PETSHOP — Butik Burung Kicau & Pakan Ternak Premium</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: {
+              950: '#071D13',
+              900: '#0B2B1D',
+              800: '#113F2B',
+              700: '#19543B',
+              50: '#F2F6F4'
+            },
+            champagne: {
+              300: '#ECD699',
+              400: '#DFBE6F',
+              500: '#C89B3C',
+              600: '#B0852B',
+              50: '#FBF8F0'
+            },
+            ivory: {
+              DEFAULT: '#FAF9F6',
+              card: '#FFFFFF',
+              border: '#EAE6DC'
+            },
+            charcoal: {
+              DEFAULT: '#1C2420',
+              muted: '#5B645F'
+            }
+          },
+          boxShadow: {
+            'luxe': '0 10px 40px -10px rgba(11, 43, 29, 0.08)',
+            'luxe-hover': '0 20px 50px -12px rgba(11, 43, 29, 0.16)',
+            'gold-glow': '0 8px 24px -6px rgba(200, 155, 60, 0.4)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1C2420;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF9F6; }
+    ::-webkit-scrollbar-thumb { background: #C89B3C; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0B2B1D; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Hero Geometric Gold Pattern */
+    .hero-luxury-bg {
+      background-color: #071D13;
+      background-image:
+        radial-gradient(circle at 80% 18%, rgba(223, 190, 111, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 18% 78%, rgba(25, 84, 59, 0.65) 0%, transparent 52%),
+        linear-gradient(160deg, #05160E 0%, #0B2B1D 45%, #113F2B 82%, #19543B 100%);
+    }
+
+    .gold-grid-overlay {
+      background-image: radial-gradient(rgba(223, 190, 111, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Ambient Botanical Body Texture */
+    .botanical-bg {
+      background-color: #FAF9F6;
+      background-image:
+        radial-gradient(ellipse at 10% 15%, rgba(200, 155, 60, 0.06) 0%, transparent 45%),
+        radial-gradient(ellipse at 90% 45%, rgba(17, 63, 43, 0.05) 0%, transparent 45%),
+        radial-gradient(ellipse at 20% 85%, rgba(200, 155, 60, 0.05) 0%, transparent 40%),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M60 10 C42 28 38 52 60 72 C82 52 78 28 60 10 Z' fill='none' stroke='%23113F2B' stroke-opacity='0.035' stroke-width='1'/%3E%3Cpath d='M60 14 V72' stroke='%23C89B3C' stroke-opacity='0.05' stroke-width='0.8'/%3E%3C/svg%3E");
+      background-attachment: fixed;
+    }
+
+    /* Volumetric Sunbeams (God Rays) */
+    @keyframes raySway {
+      0%, 100% { transform: rotate(-18deg) translateX(0); opacity: 0.35; }
+      50% { transform: rotate(-11deg) translateX(24px); opacity: 0.65; }
+    }
+    .sunbeam {
+      position: absolute;
+      top: -25%;
+      width: 22vw;
+      min-width: 180px;
+      height: 155%;
+      background: linear-gradient(180deg, rgba(236, 214, 153, 0.24) 0%, rgba(200, 155, 60, 0.08) 55%, transparent 100%);
+      filter: blur(22px);
+      transform-origin: top center;
+      pointer-events: none;
+      animation: raySway 11s ease-in-out infinite;
+    }
+    .sunbeam-2 {
+      right: 12%;
+      width: 16vw;
+      animation-duration: 15s;
+      animation-delay: -4s;
+      opacity: 0.3;
+    }
+    .sunbeam-3 {
+      right: 34%;
+      width: 12vw;
+      animation-duration: 13s;
+      animation-delay: -7s;
+      opacity: 0.22;
+    }
+
+    /* Soft mist drift over Windusari mountains */
+    @keyframes mistDrift {
+      0%, 100% { transform: translateX(-3%); opacity: 0.45; }
+      50% { transform: translateX(3%); opacity: 0.72; }
+    }
+    .mist-layer {
+      animation: mistDrift 18s ease-in-out infinite;
+    }
+
+    /* Living Bird Breathing & Tail Motion */
+    @keyframes birdFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(3.5deg); }
+    }
+    @keyframes wingShimmer {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 1; }
+    }
+    .bird-living {
+      animation: birdFloat 5.2s ease-in-out infinite;
+    }
+    .bird-tail-anim {
+      transform-origin: 92px 136px;
+      animation: tailWag 3.4s ease-in-out infinite;
+    }
+    .bird-chest-anim {
+      animation: wingShimmer 4s ease-in-out infinite;
+    }
+
+    /* Flying birds silhouette animation */
+    @keyframes flyAcross {
+      0% { transform: translate(-12vw, 18px) scale(0.75); opacity: 0; }
+      12% { opacity: 0.55; }
+      50% { transform: translate(48vw, -22px) scale(0.95); opacity: 0.65; }
+      88% { opacity: 0.45; }
+      100% { transform: translate(112vw, 8px) scale(0.8); opacity: 0; }
+    }
+    @keyframes flapWing {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(-0.55); }
+    }
+    .flying-bird {
+      position: absolute;
+      left: 0;
+      pointer-events: none;
+      animation: flyAcross 22s linear infinite;
+    }
+    .flying-bird svg {
+      animation: flapWing 0.55s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Audio Equalizer Bars */
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+    .eq-bar {
+      width: 2.5px;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: #ECD699;
+      transition: height 0.2s ease;
+    }
+    .eq-active .eq-bar:nth-child(1) { animation: eqBounce 0.65s ease-in-out infinite; }
+    .eq-active .eq-bar:nth-child(2) { animation: eqBounce 0.5s ease-in-out infinite 0.15s; }
+    .eq-active .eq-bar:nth-child(3) { animation: eqBounce 0.72s ease-in-out infinite 0.28s; }
+    .eq-active .eq-bar:nth-child(4) { animation: eqBounce 0.58s ease-in-out infinite 0.1s; }
+
+    /* Gold Shimmer Effect on Premium Buttons */
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .shimmer-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,0.42) 50%, transparent 100%);
+      transition: left 0.75s ease;
+      pointer-events: none;
+    }
+    .shimmer-btn:hover::after {
+      left: 140%;
+    }
+
+    /* Scroll Fade-Up Reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Toast animation */
+    @keyframes slideInToast {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-anim {
+      animation: slideInToast 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Modal reveal */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Subtle gold divider */
+    .gold-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #C89B3C 50%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="botanical-bg antialiased selection:bg-emeraldDeep-900 selection:text-champagne-300">
+
+  <!-- ==================== 1. ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-emeraldDeep-950 text-champagne-300 text-[11px] sm:text-xs py-2 px-4 border-b border-champagne-500/20">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-center">
+      <p class="tracking-wide font-medium">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-champagne-400 mr-2 align-middle"></span>
+        Gratis Ongkir Area <strong class="text-white">Windusari &amp; Kota Magelang</strong> untuk pembelian di atas Rp 150.000
+        <span class="hidden md:inline mx-2 text-champagne-500/60">&bull;</span>
+        <span class="hidden md:inline text-champagne-200">Garansi Burung Sehat &amp; Aktif</span>
+      </p>
+      <div class="hidden sm:flex items-center gap-4 text-champagne-400/90">
+        <span class="flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> 07.00 – 20.00 WIB</span>
+        <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Windusari, Magelang</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. HEADER & STICKY GLASS NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/85 backdrop-blur-md border-b border-ivory-border/90 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-20 flex items-center justify-between gap-4">
+
+        <!-- Logo Brand -->
+        <a href="#" onclick="resetAllFilters(); return false;" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emeraldDeep-900 to-emeraldDeep-800 border border-champagne-500/40 flex items-center justify-center shadow-luxe group-hover:shadow-gold-glow transition duration-300">
+            <!-- Monogram Burung Elegan -->
+            <svg class="w-6 h-6 text-champagne-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 7h.01" />
+              <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+              <path d="m20 7 2 .5-2 .5" />
+              <path d="M10 18v3" />
+              <path d="M14 17.75V21" />
+              <path d="M7 18a6 6 0 0 0 3.84-10.61" />
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="block font-serif text-base sm:text-lg lg:text-xl font-bold tracking-wide text-emeraldDeep-900">
+              BERKAH WINDUSARI
+  <!-- ==================== 3. HERO SECTION SINEMATIK & HIDUP ==================== -->
+  <section id="heroSection" class="relative hero-luxury-bg text-white overflow-hidden">
+    <!-- Optional Ambient Nature/Bird Video Background (Safe fallback to animated canvas) -->
+    <video
+      id="heroAmbientVideo"
+      class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity pointer-events-none transition-opacity duration-1000"
+      autoplay
+      muted
+      loop
+      playsinline
+      onerror="this.style.display='none'"
+    >
+      <source src="https://cdn.coverr.co/videos/coverr-birds-in-a-forest-1580/1080p.mp4" type="video/mp4">
+    </video>
+
+    <!-- Golden Dot Pattern -->
+    <div class="absolute inset-0 gold-grid-overlay opacity-60 pointer-events-none"></div>
+
+    <!-- Volumetric Sunbeams (God Rays) -->
+    <div class="sunbeam" style="right: 0%;"></div>
+    <div class="sunbeam sunbeam-2"></div>
+    <div class="sunbeam sunbeam-3"></div>
+
+    <!-- HTML5 Canvas: Golden Bokeh & Fireflies Particles -->
+    <canvas id="heroParticlesCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-[2]"></canvas>
+
+    <!-- Animated Flying Birds Silhouettes -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-[3]">
+      <div class="flying-bird" style="top: 16%; animation-duration: 21s; animation-delay: -2s;">
+        <svg width="28" height="14" viewBox="0 0 28 14" fill="none">
+          <path d="M1 9 Q7 1 14 8 Q21 1 27 9" stroke="#ECD699" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+        </svg>
+      </div>
+      <div class="flying-bird" style="top: 23%; animation-duration: 27s; animation-delay: -11s;">
+        <svg width="22" height="12" viewBox="0 0 28 14" fill="none">
+          <path d="M1 9 Q7 2 14 8 Q21 2 27 9" stroke="#DFBE6F" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="flying-bird" style="top: 12%; animation-duration: 31s; animation-delay: -17s;">
+        <svg width="18" height="10" viewBox="0 0 28 14" fill="none">
+          <path d="M1 9 Q7 2 14 8 Q21 2 27 9" stroke="#FAF9F6" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Layered Windusari Mountain Silhouettes & Soft Mist -->
+    <div id="heroParallaxBg" class="absolute inset-x-0 bottom-0 h-44 sm:h-56 pointer-events-none z-[2] will-change-transform">
+      <svg class="w-full h-full" viewBox="0 0 1440 240" preserveAspectRatio="none" fill="none">
+        <path d="M0 165 Q240 85 480 145 T960 115 T1440 155 V240 H0 Z" fill="#0B2B1D" fill-opacity="0.55"/>
+        <path d="M0 185 Q190 120 420 175 T880 140 T1240 175 L1440 150 V240 H0 Z" fill="#071D13" fill-opacity="0.72"/>
+        <path d="M0 205 Q320 168 680 198 T1440 188 V240 H0 Z" fill="#05160E" fill-opacity="0.88"/>
+      </svg>
+      <div class="mist-layer absolute inset-x-0 bottom-4 h-20 bg-gradient-to-t from-champagne-300/10 via-white/5 to-transparent blur-xl"></div>
+    </div>
+
+    <!-- Interactive Sound Control Pill (Web Audio API Birdsong) -->
+    <button
+      id="birdSoundToggle"
+      onclick="toggleBirdSound()"
+      class="absolute top-5 right-4 sm:right-6 lg:right-8 z-20 inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-emeraldDeep-950/65 hover:bg-emeraldDeep-950/85 border border-champagne-400/40 backdrop-blur-md text-champagne-300 text-[11px] font-semibold shadow-lg transition active:scale-95"
+      title="Putar atau Matikan Suara Kicau Burung Alami"
+      aria-label="Kontrol Suara Kicau Burung"
+    >
+      <div id="soundEq" class="flex items-end gap-[2px] h-4">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <span id="birdSoundLabel">Putar Kicau Burung</span>
+      <i id="birdSoundIcon" data-lucide="volume-x" class="w-3.5 h-3.5"></i>
+    </button>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-champagne-400/35 backdrop-blur-sm shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-champagne-400 animate-pulse"></span>
+            <span class="text-xs font-semibold tracking-wider uppercase text-champagne-300">Kurasi Eksklusif &bull; Windusari, Magelang</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.55rem] font-bold leading-[1.12] tracking-tight text-white drop-shadow-sm">
+            Koleksi Burung Kicau &amp; <span class="italic text-champagne-400 font-semibold">Pakan Ternak</span> Berkualitas Premium
+          </h1>
+
+          <p class="text-emerald-100/90 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed font-normal">
+            Menghadirkan burung kicau pilihan yang sehat dan bersuara merdu, pakan ternak higienis, vitamin unggulan, hingga sangkar ukir bernilai seni. Pelayanan ramah dengan standar perawatan terbaik untuk kicau mania dan peternak Nusantara.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#koleksi" class="shimmer-btn inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-champagne-500 to-champagne-400 hover:from-champagne-600 hover:to-champagne-500 text-emeraldDeep-950 font-bold text-sm tracking-wide shadow-gold-glow transition active:scale-95">
+              <span>Jelajahi Koleksi</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a
+              href="https://wa.me/6281200000000?text=Halo%20BERKAH%20WINDUSARI%20PETSHOP%2C%20saya%20ingin%20konsultasi%20mengenai%20burung%20kicau%20dan%20pakan%20ternak."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/25 text-white font-semibold text-sm backdrop-blur-sm transition"
+            >
+              <i data-lucide="message-circle" class="w-4 h-4 text-champagne-400"></i>
+              <span>Konsultasi WhatsApp</span>
+            </a>
+          </div>
+
+          <button onclick="openSellModal()" class="md:hidden inline-flex items-center gap-1.5 text-champagne-300 text-xs font-semibold underline underline-offset-4 pt-1">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Punya burung/pakan? Jual atau Titip Jual di sini
+          </button>
+        </div>
+
+        <!-- Right Exclusive Showcase Panel with Floating Glass Cards -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md rounded-[2rem] bg-gradient-to-b from-white/15 to-white/5 border border-champagne-400/30 p-5 sm:p-6 backdrop-blur-md shadow-2xl">
+
+            <!-- Inner Featured Card -->
+            <div class="rounded-3xl bg-emeraldDeep-950/75 border border-white/10 p-6 text-center relative overflow-hidden">
+              <span class="inline-block px-3 py-1 rounded-full bg-champagne-500/20 border border-champagne-400/40 text-champagne-300 text-[10px] font-bold tracking-[0.2em] uppercase mb-4 animate-pulse">
+                Sorotan Minggu Ini
+              </span>
+
+              <!-- Artistic Golden Living Bird SVG -->
+              <svg class="bird-living w-44 h-44 mx-auto drop-shadow-[0_14px_28px_rgba(200,155,60,0.34)]" viewBox="0 0 220 220" fill="none">
+                <defs>
+                  <linearGradient id="goldWing" x1="40" y1="40" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#ECD699"/>
+                    <stop offset="0.5" stop-color="#C89B3C"/>
+                    <stop offset="1" stop-color="#8C671E"/>
+                  </linearGradient>
+                  <linearGradient id="emeraldBody" x1="60" y1="70" x2="150" y2="160" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#1D5C40"/>
+                    <stop offset="1" stop-color="#071D13"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="110" cy="110" r="88" stroke="#C89B3C" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="3 5"/>
+                <circle cx="110" cy="110" r="70" fill="rgba(200,155,60,0.08)"/>
+                <!-- Branch -->
+                <path d="M40 165 Q110 148 185 160" stroke="#C89B3C" stroke-width="3" stroke-linecap="round" stroke-opacity="0.78"/>
+                <path d="M148 156 Q162 142 172 146" stroke="#DFBE6F" stroke-width="2" stroke-linecap="round"/>
+                <!-- Long Animated Tail -->
+                <path class="bird-tail-anim" d="M88 134 C66 155 46 182 32 198 C56 186 78 166 100 145 Z" fill="url(#goldWing)"/>
+                <!-- Body -->
+                <path d="M74 134 C84 102 106 70 132 62 C145 58 156 64 161 73 L178 78 L161 86 C158 112 140 136 116 146 C96 154 80 146 74 134 Z" fill="url(#emeraldBody)" stroke="#DFBE6F" stroke-width="1.8"/>
+                <!-- Golden Chest -->
+                <path class="bird-chest-anim" d="M128 66 C144 68 155 78 155 96 C154 114 142 130 124 136 C134 114 134 86 128 66 Z" fill="url(#goldWing)"/>
+                <!-- Eye -->
+                <circle cx="148" cy="74" r="3.8" fill="#FAF9F6"/>
+                <circle cx="149" cy="74" r="1.8" fill="#071D13"/>
+              </svg>
+
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-white mt-2">Murai Batu Medan Trotolan</h2>
+              <p class="text-xs text-emerald-100/75 mt-1">Trah Juara &bull; Ring Resmi &bull; Sehat &amp; Aktif</p>
+
+              <div class="gold-line my-4"></div>
+
+              <div class="flex items-center justify-between">
+                <div class="text-left">
+                  <span class="block text-[10px] uppercase tracking-wider text-champagne-300/80">Mulai Dari</span>
+                  <span class="font-serif text-xl font-bold text-champagne-400">Rp 1.850.000</span>
+                </div>
+                <button onclick="openProductDetail(1)" class="shimmer-btn px-4 py-2 rounded-full bg-white text-emeraldDeep-950 hover:bg-champagne-300 text-xs font-bold transition shadow">
+                  Lihat Detail
+                </button>
+              </div>
+            </div>
+
+            <!-- Floating Glass Card 1: Rating -->
+            <div class="hidden sm:flex items-center gap-2.5 absolute -left-8 top-12 px-4 py-2.5 rounded-2xl bg-white/12 backdrop-blur-lg border border-white/20 shadow-xl">
+              <div class="w-9 h-9 rounded-xl bg-champagne-500/20 flex items-center justify-center text-champagne-400">
+                <i data-lucide="star" class="w-4 h-4 fill-champagne-400"></i>
+              </div>
+              <div class="leading-tight">
+                <div class="text-sm font-bold text-white">4.9 / 5.0</div>
+                <div class="text-[10px] text-emerald-100/80">Rating Pelanggan</div>
+              </div>
+            </div>
+
+            <!-- Floating Glass Card 2: Guarantee -->
+            <div class="hidden sm:flex items-center gap-2.5 absolute -right-6 bottom-24 px-4 py-2.5 rounded-2xl bg-white/12 backdrop-blur-lg border border-white/20 shadow-xl">
+              <div class="w-9 h-9 rounded-xl bg-emerald-500/20 flex items-center justify-center text-champagne-300">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+              </div>
+              <div class="leading-tight">
+                <div class="text-xs font-bold text-white">Garansi Sehat 7 Hari</div>
+                <div class="text-[10px] text-emerald-100/80">Aman &amp; Terpercaya</div>
+              </div>
+            </div>
+
+            <!-- Bottom Pill inside panel -->
+            <div class="mt-3.5 flex items-center justify-center gap-2 text-[11px] text-champagne-300/90 font-medium">
+              <i data-lucide="truck" class="w-3.5 h-3.5"></i>
+              <span>Pengiriman Aman Windusari, Magelang &amp; Sekitarnya</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. TRUST STRIP (KEUNGGULAN) ==================== -->
+  <section id="keunggulan" class="reveal-on-scroll max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+    <div class="bg-white rounded-3xl border border-ivory-border shadow-luxe p-5 sm:p-7">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-ivory-border">
+        <div class="flex items-start gap-4 pt-2 sm:pt-0 sm:pr-4">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldDeep-50 border border-emeraldDeep-900/10 flex items-center justify-center text-emeraldDeep-900 shrink-0">
+            <i data-lucide="award" class="w-5 h-5 text-champagne-600"></i>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-emeraldDeep-900">Seleksi Ketat &amp; Sehat</h3>
+            <p class="text-xs text-charcoal-muted mt-1 leading-relaxed">Setiap burung dikurasi fisik, nafsu makan, serta aktivitasnya sebelum dipasarkan.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 pt-4 sm:pt-0 sm:px-4">
+          <div class="w-12 h-12 rounded-2xl bg-champagne-50 border border-champagne-500/20 flex items-center justify-center text-champagne-600 shrink-0">
+            <i data-lucide="wheat" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-emeraldDeep-900">Pakan Higienis &amp; Segar</h3>
+            <p class="text-xs text-charcoal-muted mt-1 leading-relaxed">Stok pakan ternak, voer, dan bijian selalu baru dengan penyimpanan kering &amp; bersih.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 pt-4 sm:pt-0 sm:px-4">
+          <div class="w-12 h-12 rounded-2xl bg-emeraldDeep-50 border border-emeraldDeep-900/10 flex items-center justify-center text-emeraldDeep-900 shrink-0">
+            <i data-lucide="heart-handshake" class="w-5 h-5 text-champagne-600"></i>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-emeraldDeep-900">Konsultasi Perawatan Ahli</h3>
+            <p class="text-xs text-charcoal-muted mt-1 leading-relaxed">Pendampingan gratis seputar setelan harian, pakan ternak, dan penanganan burung.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4 pt-4 sm:pt-0 sm:pl-4">
+          <div class="w-12 h-12 rounded-2xl bg-champagne-50 border border-champagne-500/20 flex items-center justify-center text-champagne-600 shrink-0">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-serif font-bold text-base text-emeraldDeep-900">Pengiriman Cepat &amp; Aman</h3>
+            <p class="text-xs text-charcoal-muted mt-1 leading-relaxed">Gratis ongkir area Windusari &amp; pengemasan berventilasi aman untuk pengiriman luar kota.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. KATEGORI PILIHAN (INTERACTIVE CARDS) ==================== -->
+  <section id="kategori" class="reveal-on-scroll max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold tracking-[0.22em] uppercase text-champagne-600">Eksplorasi Koleksi</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep-900 mt-2">Kategori Pilihan</h2>
+      <div class="gold-line w-24 mx-auto my-4"></div>
+      <p class="text-sm text-charcoal-muted">Pilih kategori favorit Anda untuk langsung menampilkan koleksi terbaik di katalog kami.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Cat 1: Burung Kicau -->
+      <button onclick="selectCategoryAndScroll('Burung Kicau')" class="group text-left bg-white rounded-3xl border border-ivory-border p-6 shadow-luxe hover:shadow-luxe-hover hover:border-champagne-400 transition-all duration-300 relative overflow-hidden">
+        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-emeraldDeep-50 group-hover:scale-125 transition-transform duration-500"></div>
+        <div class="relative z-10 flex flex-col justify-between h-full gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emeraldDeep-900 to-emeraldDeep-700 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <svg class="w-9 h-9 text-champagne-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 7h.01" /><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" /><path d="m20 7 2 .5-2 .5" /><path d="M10 18v3" /><path d="M14 17.75V21" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-emeraldDeep-900 group-hover:text-champagne-600 transition">Burung Kicau</h3>
+            <p class="text-xs text-charcoal-muted mt-1">Murai Batu, Lovebird, Kenari, Cucak Ijo &amp; Kacer pilihan.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-champagne-600">
+            Lihat Koleksi <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+          </span>
+        </div>
+      </button>
+
+      <!-- Cat 2: Pakan Ternak & Burung -->
+      <button onclick="selectCategoryAndScroll('Pakan Ternak & Burung')" class="group text-left bg-white rounded-3xl border border-ivory-border p-6 shadow-luxe hover:shadow-luxe-hover hover:border-champagne-400 transition-all duration-300 relative overflow-hidden">
+        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-champagne-50 group-hover:scale-125 transition-transform duration-500"></div>
+        <div class="relative z-10 flex flex-col justify-between h-full gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-champagne-500 to-champagne-600 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <svg class="w-9 h-9 text-emeraldDeep-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 22 16 8" /><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-emeraldDeep-900 group-hover:text-champagne-600 transition">Pakan Ternak &amp; Burung</h3>
+            <p class="text-xs text-charcoal-muted mt-1">Voer gold, pelet sapi/kambing, jagung giling &amp; biji mix.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-champagne-600">
+            Lihat Koleksi <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+          </span>
+        </div>
+      </button>
+
+      <!-- Cat 3: Vitamin & Obat -->
+      <button onclick="selectCategoryAndScroll('Vitamin & Obat')" class="group text-left bg-white rounded-3xl border border-ivory-border p-6 shadow-luxe hover:shadow-luxe-hover hover:border-champagne-400 transition-all duration-300 relative overflow-hidden">
+        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-emeraldDeep-50 group-hover:scale-125 transition-transform duration-500"></div>
+        <div class="relative z-10 flex flex-col justify-between h-full gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emeraldDeep-800 to-emeraldDeep-900 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <svg class="w-9 h-9 text-champagne-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 2v7.31" /><path d="M14 9.3V1.99" /><path d="M8.5 2h7" /><path d="M14 9.3a6.5 6.5 0 1 1-4 0" /><path d="M5.52 16h12.96" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-emeraldDeep-900 group-hover:text-champagne-600 transition">Vitamin &amp; Obat</h3>
+            <p class="text-xs text-charcoal-muted mt-1">Suplemen gacor, stamina harian, obat anti-snot &amp; pencernaan.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-champagne-600">
+            Lihat Koleksi <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+          </span>
+        </div>
+      </button>
+
+      <!-- Cat 4: Sangkar & Aksesoris -->
+      <button onclick="selectCategoryAndScroll('Sangkar & Aksesoris')" class="group text-left bg-white rounded-3xl border border-ivory-border p-6 shadow-luxe hover:shadow-luxe-hover hover:border-champagne-400 transition-all duration-300 relative overflow-hidden">
+        <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-champagne-50 group-hover:scale-125 transition-transform duration-500"></div>
+        <div class="relative z-10 flex flex-col justify-between h-full gap-4">
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emeraldDeep-950 to-emeraldDeep-800 border border-champagne-500/30 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+            <svg class="w-9 h-9 text-champagne-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v3" /><path d="M5 10a7 7 0 0 1 14 0v9H5v-9Z" /><path d="M9 10v9" /><path d="M15 10v9" /><path d="M3 19h18" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-emeraldDeep-900 group-hover:text-champagne-600 transition">Sangkar &amp; Aksesoris</h3>
+            <p class="text-xs text-charcoal-muted mt-1">Sangkar ebod ukir, kosan jati, cepuk keramik &amp; tangkringan.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-bold text-champagne-600">
+            Lihat Koleksi <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition"></i>
+          </span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 6. KATALOG PRODUK PREMIUM ==================== -->
+  <main id="koleksi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold tracking-[0.22em] uppercase text-champagne-600">Kurasi Terbaik</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep-900 mt-1">Katalog Koleksi Kami</h2>
+        <p class="text-sm text-charcoal-muted mt-1">
+          Menampilkan <strong id="productCount" class="text-emeraldDeep-900">15</strong> produk pilihan
+          <span id="activeFilterLabel" class="text-champagne-600 font-semibold"></span>
+        </p>
+      </div>
+      <button onclick="openSellModal()" class="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-champagne-500 text-emeraldDeep-900 hover:bg-champagne-50 text-xs font-bold transition">
+        <i data-lucide="plus-circle" class="w-4 h-4 text-champagne-600"></i>
+        <span>Tambah Listing / Titip Jual</span>
+      </button>
+    </div>
+
+    <!-- Filter Toolbar -->
+    <div class="bg-white rounded-3xl border border-ivory-border shadow-luxe p-4 sm:p-5 mb-8 space-y-4">
+      <div class="flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
+        <!-- Real-time Search -->
+        <div class="relative flex-1 max-w-md">
+          <i data-lucide="search" class="w-4 h-4 text-charcoal-muted absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="catalogSearchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Cari Murai Batu, Voer Gold, Sangkar Jati..."
+            class="w-full pl-11 pr-10 py-2.5 rounded-full bg-ivory border border-ivory-border focus:bg-white focus:border-champagne-500 focus:ring-2 focus:ring-champagne-400/20 outline-none text-sm transition"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-charcoal-muted hover:text-emeraldDeep-900">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Toggles & Sort -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="promoToggleBtn"
+            onclick="togglePromoFilter()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border border-ivory-border bg-ivory text-charcoal hover:border-champagne-500 transition"
+          >
+            <i data-lucide="tag" class="w-3.5 h-3.5 text-champagne-600"></i>
+            <span>Promo Eksklusif</span>
+          </button>
+
+          <button
+            id="wishlistToggleBtn"
+            onclick="toggleWishlistFilter()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border border-ivory-border bg-ivory text-charcoal hover:border-champagne-500 transition"
+          >
+            <i data-lucide="heart" class="w-3.5 h-3.5 text-champagne-600"></i>
+            <span>Favorit Saya</span>
+          </button>
+
+          <div class="relative flex items-center bg-ivory border border-ivory-border rounded-full px-3.5 py-2">
+            <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-charcoal-muted mr-2"></i>
+            <select id="sortSelect" onchange="handleSort(this.value)" class="bg-transparent text-xs font-semibold text-charcoal outline-none cursor-pointer pr-2">
+              <option value="newest">Terbaru</option>
+              <option value="price-asc">Harga Terendah</option>
+              <option value="price-desc">Harga Tertinggi</option>
+              <option value="rating">Rating Tertinggi</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="categoryPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated via JS -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20 bg-white rounded-3xl border border-dashed border-champagne-400/50">
+      <div class="w-16 h-16 mx-auto rounded-full bg-champagne-50 text-champagne-600 flex items-center justify-center mb-4">
+        <i data-lucide="search-x" class="w-7 h-7"></i>
+      </div>
+      <h3 class="font-serif text-xl font-bold text-emeraldDeep-900">Koleksi tidak ditemukan</h3>
+      <p class="text-sm text-charcoal-muted mt-1 mb-6 max-w-sm mx-auto">Coba ubah kata kunci pencarian atau matikan filter promo/favorit yang sedang aktif.</p>
+      <button onclick="resetAllFilters()" class="px-6 py-2.5 rounded-full bg-emeraldDeep-900 text-white text-xs font-bold hover:bg-emeraldDeep-800 transition">
+        Tampilkan Semua Koleksi
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== 7. BRAND STORY & KUALITAS ==================== -->
+  <section id="tentang" class="bg-emeraldDeep-900 text-white py-16 sm:py-24 relative overflow-hidden">
+    <div class="absolute inset-0 gold-grid-overlay opacity-40 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <!-- Left Story -->
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs font-bold tracking-[0.25em] uppercase text-champagne-400">Dedikasi &amp; Filosofi Kami</span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] font-bold leading-tight">
+            Merawat Kualitas dari Jantung <span class="italic text-champagne-400">Windusari, Magelang</span>
+          </h2>
+          <p class="text-emerald-100/85 text-sm sm:text-base leading-relaxed">
+            <strong>BERKAH WINDUSARI PETSHOP</strong> hadir sebagai mitra terpercaya bagi para kicau mania dan peternak di Kabupaten Magelang serta sekitarnya. Kami percaya bahwa suara merdu dan ternak yang sehat berawal dari seleksi indukan yang tepat, kebersihan kandang, serta nutrisi pakan terbaik setiap harinya.
+          </p>
+          <p class="text-emerald-100/80 text-sm sm:text-base leading-relaxed">
+            Seluruh burung di galeri kami melalui pemantauan rutin sebelum berpindah tangan, sementara setiap karung pakan ternak dan voer disimpan dalam ruang kering agar kesegaran serta nutrisinya tetap terjaga sempurna.
+          </p>
+
+          <div class="pt-4 grid grid-cols-3 gap-4 border-t border-white/15">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-champagne-400">1.200+</div>
+              <div class="text-xs text-emerald-100/75 mt-1">Pelanggan Puas</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-champagne-400">100%</div>
+              <div class="text-xs text-emerald-100/75 mt-1">Pakan Segar</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl font-bold text-champagne-400">7 Hari</div>
+              <div class="text-xs text-emerald-100/75 mt-1">Garansi Sehat</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Commitment Card -->
+        <div class="lg:col-span-6">
+          <div class="rounded-[2rem] bg-white/5 border border-champagne-400/25 p-7 sm:p-10 backdrop-blur-sm space-y-6">
+            <h3 class="font-serif text-2xl font-bold text-champagne-300">Komitmen Layanan Kami</h3>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-champagne-500/20 text-champagne-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-white text-sm">Transparansi Kondisi &amp; Harga</h4>
+                  <p class="text-xs text-emerald-100/75 mt-0.5">Setiap detail usia, rawatan, dan kondisi burung disampaikan apa adanya tanpa ditutup-tutupi.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-champagne-500/20 text-champagne-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-white text-sm">Pengemasan Berstandar Aman</h4>
+                  <p class="text-xs text-emerald-100/75 mt-0.5">Pengiriman burung dilengkapi box berventilasi optimal serta pakan bekal perjalanan.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <div class="w-8 h-8 rounded-full bg-champagne-500/20 text-champagne-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-white text-sm">Layanan Titip Jual Terpercaya</h4>
+                  <p class="text-xs text-emerald-100/75 mt-0.5">Membantu peternak lokal Windusari &amp; Magelang memasarkan hasil ternak ke pembeli yang tepat.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. TESTIMONI PELANGGAN ==================== -->
+  <section id="testimoni" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold tracking-[0.22em] uppercase text-champagne-600">Cerita Pelanggan</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-emeraldDeep-900 mt-2">Ulasan Kicau Mania &amp; Peternak</h2>
+      <div class="gold-line w-24 mx-auto my-4"></div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Review 1 -->
+      <article class="bg-white rounded-3xl border border-ivory-border p-7 shadow-luxe flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-champagne-500 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+          </div>
+          <p class="text-sm text-charcoal leading-relaxed italic">
+            “Murai Batu trotolannya benar-benar sehat, lincah, dan langsung mau makan voer setibanya di rumah. Pelayanannya ramah sekali, bahkan diberi panduan rawatan harian lengkap.”
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-ivory-border flex items-center justify-between">
+          <div>
+            <div class="font-serif font-bold text-emeraldDeep-900">Hendra Wijaya</div>
+            <div class="text-xs text-charcoal-muted">Bandongan, Magelang</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-champagne-50 text-champagne-600 text-[10px] font-bold">Murai Batu Medan</span>
+        </div>
+      </article>
+
+      <!-- Review 2 -->
+      <article class="bg-white rounded-3xl border border-ivory-border p-7 shadow-luxe flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-champagne-500 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+          </div>
+          <p class="text-sm text-charcoal leading-relaxed italic">
+            “Langganan pakan ternak sapi &amp; kambing di sini. Pelet dan jagung gilingnya selalu kering, bersih tanpa jamur, dan pengiriman ke kandang area Windusari cepat serta gratis ongkir.”
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-ivory-border flex items-center justify-between">
+          <div>
+            <div class="font-serif font-bold text-emeraldDeep-900">Suryanto</div>
+            <div class="text-xs text-charcoal-muted">Windusari, Magelang</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-champagne-50 text-champagne-600 text-[10px] font-bold">Pelet Ternak Super</span>
+        </div>
+      </article>
+
+      <!-- Review 3 -->
+      <article class="bg-white rounded-3xl border border-ivory-border p-7 shadow-luxe flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 text-champagne-500 mb-4">
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+            <i data-lucide="star" class="w-4 h-4 fill-champagne-500"></i>
+          </div>
+          <p class="text-sm text-charcoal leading-relaxed italic">
+            “Sangkar Ebod ukirnya rapi banget, finishing halus dan kokoh. Ditambah cepuk keramik elegan jadi makin mantap dipakai harian maupun gantangan.”
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-ivory-border flex items-center justify-between">
+          <div>
+            <div class="font-serif font-bold text-emeraldDeep-900">Dimas Pratama</div>
+            <div class="text-xs text-charcoal-muted">Kota Magelang</div>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-champagne-50 text-champagne-600 text-[10px] font-bold">Sangkar Ebod Ukir</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FOOTER MEWAH ==================== -->
+  <footer class="bg-emeraldDeep-950 text-emerald-100/80 pt-16 pb-10 border-t border-champagne-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Brand -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emeraldDeep-900 border border-champagne-500/40 flex items-center justify-center">
+              <svg class="w-5 h-5 text-champagne-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 7h.01" /><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" /><path d="m20 7 2 .5-2 .5" />
+              </svg>
+            </div>
+            <div>
+              <span class="block font-serif text-lg font-bold text-white leading-none">BERKAH WINDUSARI</span>
+              <span class="block text-[10px] tracking-[0.22em] text-champagne-400 uppercase mt-1">Petshop &amp; Gallery</span>
+            </div>
+          </div>
+          <p class="text-xs leading-relaxed text-emerald-100/70">
+            Butik jual beli burung kicau, pakan ternak higienis, vitamin unggulan, sangkar ukir, dan perlengkapan peternakan terpercaya di Windusari, Magelang.
+          </p>
+        </div>
+
+        <!-- Navigasi Cepat -->
+        <div>
+          <h4 class="font-serif text-base font-bold text-white mb-4">Navigasi Cepat</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><a href="#koleksi" class="hover:text-champagne-400 transition">Semua Koleksi</a></li>
+            <li><a href="#kategori" class="hover:text-champagne-400 transition">Kategori Pilihan</a></li>
+            <li><a href="#keunggulan" class="hover:text-champagne-400 transition">Keunggulan Kami</a></li>
+            <li><a href="#testimoni" class="hover:text-champagne-400 transition">Testimoni Pelanggan</a></li>
+            <li><button onclick="openSellModal()" class="hover:text-champagne-400 transition">Jual / Titip Jual Produk</button></li>
+          </ul>
+        </div>
+
+        <!-- Layanan Pelanggan -->
+        <div>
+          <h4 class="font-serif text-base font-bold text-white mb-4">Layanan Pelanggan</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li class="flex items-start gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-champagne-400 shrink-0"></i> Garansi Burung Sehat 7 Hari</li>
+            <li class="flex items-start gap-2"><i data-lucide="truck" class="w-4 h-4 text-champagne-400 shrink-0"></i> Gratis Ongkir Windusari &amp; Kota Magelang*</li>
+            <li class="flex items-start gap-2"><i data-lucide="message-circle" class="w-4 h-4 text-champagne-400 shrink-0"></i> Konsultasi Rawatan &amp; Pakan Gratis</li>
+            <li class="flex items-start gap-2"><i data-lucide="credit-card" class="w-4 h-4 text-champagne-400 shrink-0"></i> Transfer Bank, QRIS &amp; COD Windusari</li>
+          </ul>
+        </div>
+
+        <!-- Kontak -->
+        <div>
+          <h4 class="font-serif text-base font-bold text-white mb-4">Hubungi Kami</h4>
+          <ul class="space-y-3 text-xs">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-champagne-400 shrink-0 mt-0.5"></i>
+              <span>Windusari, Kabupaten Magelang, Jawa Tengah</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-champagne-400 shrink-0"></i>
+              <span>Setiap Hari: 07.00 – 20.00 WIB</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-champagne-400 shrink-0"></i>
+              <span>WhatsApp: 0812-XXXX-XXXX</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-champagne-400 shrink-0"></i>
+              <span>berkahwindusari.petshop@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-emerald-100/60">
+        <p>&copy; 2026 <strong class="text-white">BERKAH WINDUSARI PETSHOP</strong>. Seluruh hak cipta dilindungi.</p>
+        <p>Melayani sepenuh hati untuk Kicau Mania &amp; Peternak Nusantara</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL PRODUK ==================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emeraldDeep-950/70 backdrop-blur-sm">
+    <div class="modal-pop bg-white rounded-[2rem] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-ivory-border relative">
+      <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-champagne-50 text-emeraldDeep-900 shadow flex items-center justify-center transition" aria-label="Tutup Detail">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== DRAWER KERANJANG BELANJA ==================== -->
+  <div id="cartBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-emeraldDeep-950/60 backdrop-blur-sm hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="px-6 py-5 bg-emeraldDeep-900 text-white flex items-center justify-between border-b border-champagne-500/30">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-champagne-400"></i>
+        <h3 class="font-serif text-lg font-bold">Keranjang Belanja</h3>
+        <span id="drawerCartCount" class="px-2 py-0.5 rounded-full bg-champagne-500 text-emeraldDeep-950 text-[10px] font-extrabold">0</span>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center transition" aria-label="Tutup Keranjang">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Dynamic -->
+    </div>
+
+    <div id="cartFooter" class="p-5 bg-ivory border-t border-ivory-border space-y-4">
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-wider text-charcoal-muted mb-1.5">Estimasi Area Pengiriman</label>
+        <select id="shippingAreaSelect" onchange="handleShippingAreaChange(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-ivory-border text-xs font-semibold text-charcoal outline-none focus:border-champagne-500">
+          <option value="windusari">Area Windusari (Gratis Ongkir)</option>
+          <option value="magelang">Kota / Kab. Magelang (Rp 15.000)</option>
+          <option value="luar">Luar Kota / Cargo Khusus (Rp 35.000)</option>
+        </select>
+      </div>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-charcoal-muted">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-semibold text-charcoal">Rp 0</span>
+        </div>
+        <div class="flex justify-between text-charcoal-muted">
+          <span>Estimasi Ongkir</span>
+          <span id="cartShipping" class="font-semibold text-emeraldDeep-900">Gratis</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-emeraldDeep-900 pt-2.5 border-t border-ivory-border">
+          <span class="font-serif">Total Estimasi</span>
+          <span id="cartTotal" class="font-serif text-lg text-champagne-600">Rp 0</span>
+        </div>
+      </div>
+
+      <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-full bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-sm font-bold tracking-wide shadow-luxe transition active:scale-95 flex items-center justify-center gap-2">
+        <span>Lanjut ke Checkout</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 text-champagne-400"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL CHECKOUT ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emeraldDeep-950/70 backdrop-blur-sm">
+    <div class="modal-pop bg-white rounded-[2rem] max-w-xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-ivory-border">
+      <div class="px-6 py-4 bg-emeraldDeep-900 text-white flex items-center justify-between rounded-t-[2rem]">
+        <h3 class="font-serif text-lg font-bold flex items-center gap-2">
+          <i data-lucide="check-circle" class="w-5 h-5 text-champagne-400"></i>
+          <span>Konfirmasi Pesanan</span>
+        </h3>
+        <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="checkoutForm" onsubmit="submitCheckout(event)" class="p-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">Nama Penerima *</label>
+            <input type="text" id="chkName" required placeholder="Contoh: Hendra Wijaya" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:bg-white focus:border-champagne-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">Nomor WhatsApp *</label>
+            <input type="tel" id="chkPhone" required placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:bg-white focus:border-champagne-500 outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1.5">Alamat Lengkap *</label>
+          <textarea id="chkAddress" required rows="2" placeholder="Dusun/Jalan, RT/RW, Desa, Kecamatan, Kabupaten" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:bg-white focus:border-champagne-500 outline-none text-sm"></textarea>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">Wilayah Pengiriman *</label>
+            <select id="chkArea" onchange="syncCheckoutArea(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border text-sm outline-none">
+              <option value="windusari">Windusari (Gratis)</option>
+              <option value="magelang">Magelang (Rp 15.000)</option>
+              <option value="luar">Luar Kota (Rp 35.000)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">Metode Pembayaran *</label>
+            <select id="chkPayment" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border text-sm outline-none">
+              <option value="Transfer Bank">Transfer Bank (BCA / BRI / Mandiri)</option>
+              <option value="QRIS">QRIS (Semua E-Wallet &amp; M-Banking)</option>
+              <option value="COD Windusari">COD (Bayar di Tempat Area Windusari)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-champagne-50 border border-champagne-400/30 rounded-2xl p-4 space-y-1.5 text-sm">
+          <div class="flex justify-between text-charcoal-muted">
+            <span>Subtotal (<span id="chkCount">0</span> item)</span>
+            <span id="chkSubtotal" class="font-semibold text-charcoal">Rp 0</span>
+          </div>
+          <div class="flex justify-between text-charcoal-muted">
+            <span>Ongkos Kirim</span>
+            <span id="chkShipping" class="font-semibold text-emeraldDeep-900">Gratis</span>
+          </div>
+          <div class="flex justify-between font-bold text-emeraldDeep-900 pt-2 border-t border-champagne-400/30">
+            <span class="font-serif">Total Tagihan</span>
+            <span id="chkTotal" class="font-serif text-lg text-champagne-600">Rp 0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-gradient-to-r from-champagne-500 to-champagne-400 hover:from-champagne-600 hover:to-champagne-500 text-emeraldDeep-950 font-bold text-sm shadow-gold-glow transition active:scale-95 flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Konfirmasi Pesanan via WhatsApp</span>
+        </button>
+      </form>
+
+      <!-- Success State -->
+      <div id="checkoutSuccess" class="hidden p-8 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emeraldDeep-50 text-emeraldDeep-900 flex items-center justify-center border border-champagne-400/50">
+          <i data-lucide="check" class="w-8 h-8 text-champagne-600"></i>
+        </div>
+        <h3 class="font-serif text-2xl font-bold text-emeraldDeep-900">Pesanan Berhasil Tercatat</h3>
+        <p class="text-sm text-charcoal-muted max-w-sm mx-auto">
+          Terima kasih telah berbelanja di <strong>BERKAH WINDUSARI PETSHOP</strong>. Kode pesanan Anda: <span id="orderCode" class="font-mono font-bold text-emeraldDeep-900 bg-champagne-50 px-2 py-0.5 rounded border border-champagne-400/30"></span>
+        </p>
+        <div id="orderSummaryBox" class="text-left bg-ivory border border-ivory-border rounded-2xl p-4 text-xs text-charcoal space-y-1"></div>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+          <a id="waConfirmLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-champagne-300 font-bold text-xs shadow transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Buka Chat WhatsApp
+          </a>
+          <button onclick="closeCheckoutModal()" class="px-6 py-3 rounded-full bg-ivory hover:bg-ivory-border text-charcoal font-bold text-xs transition">
+            Selesai &amp; Kembali
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL JUAL / TITIP JUAL ==================== -->
+  <div id="sellModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emeraldDeep-950/70 backdrop-blur-sm">
+    <div class="modal-pop bg-white rounded-[2rem] max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-ivory-border">
+      <div class="px-6 py-4 bg-emeraldDeep-900 text-white flex items-center justify-between rounded-t-[2rem]">
+        <h3 class="font-serif text-lg font-bold flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-5 h-5 text-champagne-400"></i>
+          <span>Jual / Titip Jual Produk</span>
+        </h3>
+        <button onclick="closeSellModal()" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="sellForm" onsubmit="submitSellListing(event)" class="p-6 space-y-4">
+        <p class="text-xs text-charcoal-muted bg-champagne-50 border border-champagne-400/30 rounded-xl p-3">
+          Produk yang Anda tambahkan akan langsung tampil di katalog <strong>BERKAH WINDUSARI PETSHOP</strong> dan tersimpan otomatis di browser Anda.
+        </p>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1.5">Nama Produk / Jenis Burung *</label>
+          <input type="text" id="sellName" required placeholder="Contoh: Jalak Suren Jawa Gacor" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:bg-white focus:border-champagne-500 outline-none text-sm" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">Kategori *</label>
+            <select id="sellCategory" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border text-sm outline-none">
+              <option value="Burung Kicau">Burung Kicau</option>
+              <option value="Pakan Ternak & Burung">Pakan Ternak &amp; Burung</option>
+              <option value="Vitamin & Obat">Vitamin &amp; Obat</option>
+              <option value="Sangkar & Aksesoris">Sangkar &amp; Aksesoris</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-charcoal mb-1.5">Harga (Rp) *</label>
+            <input type="number" id="sellPrice" required min="1000" placeholder="650000" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:bg-white focus:border-champagne-500 outline-none text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1.5">Kondisi / Berat / Usia *</label>
+          <input type="text" id="sellSpec" required placeholder="Contoh: Sehat, Usia 8 Bulan / Berat 1 Kg" class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:bg-white focus:border-champagne-500 outline-none text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-charcoal mb-1.5">Deskripsi Lengkap *</label>
+          <textarea id="sellDesc" required rows="3" placeholder="Jelaskan keunggulan produk, karakter suara burung, atau manfaat pakan..." class="w-full px-3.5 py-2.5 rounded-xl bg-ivory border border-ivory-border focus:bg-white focus:border-champagne-500 outline-none text-sm"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-champagne-300 font-bold text-sm shadow-luxe transition active:scale-95">
+          Tayangkan ke Katalog Sekarang
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[60] hidden">
+    <div class="toast-anim bg-emeraldDeep-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-champagne-500/40 flex items-center gap-3 text-xs sm:text-sm font-medium">
+      <div class="w-6 h-6 rounded-full bg-champagne-500/20 text-champagne-400 flex items-center justify-center shrink-0">
+        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+      </div>
+      <span id="toastText">Berhasil ditambahkan</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEYS = {
+      cart: 'bwp_luxury_cart_v1',
+      wishlist: 'bwp_luxury_wishlist_v1',
+      customProducts: 'bwp_luxury_custom_products_v1'
+    };
+
+    const WA_NUMBER = '6281200000000';
+
+    const CATEGORIES = [
+      'Semua',
+      'Burung Kicau',
+      'Pakan Ternak & Burung',
+      'Vitamin & Obat',
+      'Sangkar & Aksesoris'
+    ];
+
+    // 15 Produk Realistis Premium
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 1,
+        name: 'Murai Batu Medan Trotolan',
+        category: 'Burung Kicau',
+        price: 1850000,
+        oldPrice: 2150000,
+        rating: 4.9,
+        badge: 'Eksklusif',
+        isPromo: true,
+        svgType: 'bird-murai',
+        spec: { jenis: 'Jantan Ring Resmi', usia: '3,5 – 4 Bulan', kondisi: 'Sehat, Aktif & Voer Total', garansi: '7 Hari Garansi Sehat' },
+        desc: 'Murai Batu Medan trotolan trah prestasi dengan postur proporsional, paruh tebal, dan mata tajam. Sudah terbiasa makan voer kering serta jangkrik secara teratur.'
+      },
+      {
+        id: 2,
+        name: 'Lovebird Biola Green',
+        category: 'Burung Kicau',
+        price: 680000,
+        oldPrice: null,
+        rating: 4.8,
+        badge: 'Terlaris',
+        isPromo: false,
+        svgType: 'bird-lovebird',
+        spec: { jenis: 'Hias & Kicau', usia: '5 Bulan', kondisi: 'Bulu Mulus & Rajin Ngekek', garansi: '7 Hari Garansi Sehat' },
+        desc: 'Lovebird Biola Green warna kontras tajam, paruh merah segar, dan kepala bersih. Cocok untuk koleksi rumahan maupun materi ternak berkualitas.'
+      },
+      {
+        id: 3,
+        name: 'Kenari Yorkshire F1',
+        category: 'Burung Kicau',
+        price: 1250000,
+        oldPrice: 1450000,
+        rating: 4.9,
+        badge: 'Promo',
+        isPromo: true,
+        svgType: 'bird-canary',
+        spec: { jenis: 'Kenari Postur Besar', usia: '7 Bulan', kondisi: 'Gacor Ngerol Panjang', garansi: '7 Hari Garansi Sehat' },
+        desc: 'Kenari Yorkshire F1 berpostur tegap dan gagah dengan alunan suara ngerol panjang bening. Perawatan harian mudah dan sangat adaptif.'
+      },
+      {
+        id: 4,
+        name: 'Cucak Ijo Banyuwangi',
+        category: 'Burung Kicau',
+        price: 980000,
+        oldPrice: null,
+        rating: 4.8,
+        badge: 'Eksklusif',
+        isPromo: false,
+        svgType: 'bird-cucak',
+        spec: { jenis: 'Jantan Nopeng', usia: 'Mapan', kondisi: 'Ngentrok & Isian Rapat', garansi: '7 Hari Garansi Sehat' },
+        desc: 'Cucak Ijo Banyuwangi berbody panjang, hijau daun mengkilap, dan mental lapangan kuat. Sangat rajin bunyi dengan variasi isian yang jelas.'
+      },
+      {
+        id: 5,
+        name: 'Kacer Jawa Barat',
+        category: 'Burung Kicau',
+        price: 920000,
+        oldPrice: 1050000,
+        rating: 4.7,
+        badge: 'Promo',
+        isPromo: true,
+        svgType: 'bird-kacer',
+        spec: { jenis: 'Dada Hitam / Sekoci', usia: 'Dewasa Mapan', kondisi: 'Voer Total & Jinak Lalat', garansi: '7 Hari Garansi Sehat' },
+        desc: 'Kacer Jawa Barat rawatan lama dengan warna hitam mengkilap kontras putih bersih. Memiliki karakter suara nyaring dan mudah dirawat.'
+      },
+      {
+        id: 6,
+        name: 'Voer Premium Kicau Gold',
+        category: 'Pakan Ternak & Burung',
+        price: 38000,
+        oldPrice: 45000,
+        rating: 4.9,
+        badge: 'Terlaris',
+        isPromo: true,
+        svgType: 'feed-voer',
+        spec: { jenis: 'Voer Butiran Halus', berat: '450 Gram', kondisi: 'Kemasan Foil Segar', garansi: '100% Higienis' },
+        desc: 'Formulasi voer bernutrisi tinggi dengan tambahan madu hutan, protein serangga pilihan, dan multivitamin untuk menjaga performa suara serta kilau bulu.'
+      },
+      {
+        id: 7,
+        name: 'Pelet Ternak Sapi & Kambing Super',
+        category: 'Pakan Ternak & Burung',
+        price: 165000,
+        oldPrice: null,
+        rating: 4.9,
+        badge: 'Terlaris',
+        isPromo: false,
+        svgType: 'feed-pellet',
+        spec: { jenis: 'Konsentrat Ternak', berat: '25 Kg / Karung', kondisi: 'Kering & Bebas Jamur', garansi: 'Kualitas Terjamin' },
+        desc: 'Pelet konsentrat kaya serat dan protein seimbang untuk mempercepat pertumbuhan bobot sapi serta kambing dengan aroma alami yang disukai ternak.'
+      },
+      {
+        id: 8,
+        name: 'Jagung Giling Super Higienis',
+        category: 'Pakan Ternak & Burung',
+        price: 68000,
+        oldPrice: 78000,
+        rating: 4.8,
+        badge: 'Promo',
+        isPromo: true,
+        svgType: 'feed-corn',
+        spec: { jenis: 'Pakan Alami Pilihan', berat: '5 Kg', kondisi: 'Kering Oven & Bersih', garansi: 'Stok Selalu Baru' },
+        desc: 'Jagung giling halus berkualitas tinggi yang telah disaring dari debu dan kotoran. Cocok sebagai pakan utama maupun campuran pakan unggas dan ternak.'
+      },
+      {
+        id: 9,
+        name: 'Biji-bijian Mix Kenari & Lovebird',
+        category: 'Pakan Ternak & Burung',
+        price: 42000,
+        oldPrice: null,
+        rating: 4.8,
+        badge: 'Eksklusif',
+        isPromo: false,
+        svgType: 'feed-seeds',
+        spec: { jenis: 'Racikan Biji Import', berat: '600 Gram', kondisi: 'Bersih Tanpa Debu', garansi: '100% Alami' },
+        desc: 'Perpaduan canary seed, milet putih, niger seed, dan biji pilihan lainnya yang seimbang untuk menjaga vitalitas serta kesehatan pencernaan burung pemakan biji.'
+      },
+      {
+        id: 10,
+        name: 'Vitamin Gacor & Stamina Harian',
+        category: 'Vitamin & Obat',
+        price: 55000,
+        oldPrice: 65000,
+        rating: 4.9,
+        badge: 'Terlaris',
+        isPromo: true,
+        svgType: 'vit-gacor',
+        spec: { jenis: 'Suplemen Tetes', berat: '30 ml', kondisi: 'Botol Kaca Tersegel', garansi: 'Aman Jangka Panjang' },
+        desc: 'Vitamin harian lengkap untuk meningkatkan stamina, memicu burung rajin berkicau, dan memperjernih volume suara secara alami.'
+      },
+      {
+        id: 11,
+        name: 'Obat Anti-Snot & Pencernaan',
+        category: 'Vitamin & Obat',
+        price: 48000,
+        oldPrice: null,
+        rating: 4.8,
+        badge: 'Eksklusif',
+        isPromo: false,
+        svgType: 'vit-med',
+        spec: { jenis: 'Obat Perawatan', berat: '20 ml', kondisi: 'Segel Pabrik Resmi', garansi: 'Teruji Efektif' },
+        desc: 'Solusi perawatan terpercaya untuk mengatasi gangguan mata berair, snot ringan, dan masalah pencernaan agar burung kembali bugar dan aktif.'
+      },
+      {
+        id: 12,
+        name: 'Sangkar Ebod Ukir Premium',
+        category: 'Sangkar & Aksesoris',
+        price: 580000,
+        oldPrice: 650000,
+        rating: 4.9,
+        badge: 'Eksklusif',
+        isPromo: true,
+        svgType: 'cage-ebod',
+        spec: { jenis: 'Sangkar Bulat No.2', ukuran: 'Diameter 58 cm', kondisi: 'Baru + Tebok & Pion', garansi: 'Packing Kayu Aman' },
+        desc: 'Sangkar ukir elegan dengan detail halus, ruji bambu presisi, dan finishing mengkilap yang menonjolkan kemewahan burung kesayangan Anda.'
+      },
+      {
+        id: 13,
+        name: 'Sangkar Kosan Minimalis Jati',
+        category: 'Sangkar & Aksesoris',
+        price: 420000,
+        oldPrice: null,
+        rating: 4.8,
+        badge: 'Terlaris',
+        isPromo: false,
+        svgType: 'cage-kosan',
+        spec: { jenis: 'Kayu Jati Pilihan', ukuran: '38 x 38 cm', kondisi: 'Baru Siap Pakai', garansi: 'Konstruksi Kokoh' },
+        desc: 'Sangkar kosan berbahan kayu jati tua dengan desain minimalis modern, kuat terhadap cuaca, serta mudah dibersihkan setiap hari.'
+      },
+      {
+        id: 14,
+        name: 'Cepuk Keramik Elegan',
+        category: 'Sangkar & Aksesoris',
+        price: 45000,
+        oldPrice: null,
+        rating: 4.9,
+        badge: 'Eksklusif',
+        isPromo: false,
+        svgType: 'acc-bowl',
+        spec: { jenis: 'Set Isi 2 Pcs', bahan: 'Keramik Glazur Tebal', kondisi: 'Baru & Higienis', garansi: 'Pengemasan Bubble' },
+        desc: 'Set tempat pakan dan minum keramik premium bernuansa elegan yang tahan lama, mudah dicuci, dan tidak mudah tumpah.'
+      },
+      {
+        id: 15,
+        name: 'Tangkringan Asem Jawa Alami',
+        category: 'Sangkar & Aksesoris',
+        price: 28000,
+        oldPrice: 35000,
+        rating: 4.8,
+        badge: 'Promo',
+        isPromo: true,
+        svgType: 'acc-perch',
+        spec: { jenis: 'Kayu Asem Tua', panjang: '50 cm (Standar)', kondisi: 'Kering & Nyaman', garansi: 'Alami Tanpa Cat' },
+        desc: 'Tangkringan bertekstur alami dari kayu asem jawa pilihan yang membantu melatih cengkeraman kaki burung agar tetap sehat dan stabil.'
+      }
+    ];
+
+    // Generator Ilustrasi SVG Mewah sesuai tipe produk
+    function getProductSVG(type) {
+      const svgs = {
+        'bird-murai': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <defs>
+              <linearGradient id="gm1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#113F2B"/><stop offset="1" stop-color="#071D13"/></linearGradient>
+              <linearGradient id="gg1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ECD699"/><stop offset="1" stop-color="#B0852B"/></linearGradient>
+            </defs>
+            <circle cx="110" cy="88" r="62" fill="#C89B3C" opacity="0.12"/>
+            <path d="M35 135 Q110 120 185 132" stroke="#C89B3C" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M88 106 L40 162 L76 138 L98 118 Z" fill="url(#gg1)"/>
+            <path d="M78 106 C88 74 114 48 138 46 C150 45 158 53 162 62 L178 67 L162 74 C156 100 138 118 114 124 C95 129 82 119 78 106 Z" fill="url(#gm1)" stroke="#DFBE6F" stroke-width="1.5"/>
+            <path d="M132 52 C146 58 154 70 152 86 C148 100 136 112 120 116 C128 96 130 72 132 52 Z" fill="url(#gg1)"/>
+            <circle cx="149" cy="61" r="3.5" fill="#FAF9F6"/><circle cx="150" cy="61" r="1.6" fill="#071D13"/>
+          </svg>`,
+        'bird-lovebird': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="88" r="60" fill="#19543B" opacity="0.1"/>
+            <path d="M40 136 Q110 125 180 135" stroke="#C89B3C" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M75 110 C82 78 104 52 128 52 C142 52 152 60 154 70 C166 72 170 84 156 88 C152 112 134 128 110 130 C88 132 76 122 75 110 Z" fill="#19543B" stroke="#DFBE6F" stroke-width="1.5"/>
+            <path d="M116 54 C132 54 146 62 146 76 C132 82 118 76 112 64 Z" fill="#C89B3C"/>
+            <path d="M154 70 C166 72 168 82 155 86 Z" fill="#B0852B"/>
+            <circle cx="139" cy="65" r="3.5" fill="#FAF9F6"/><circle cx="140" cy="65" r="1.6" fill="#071D13"/>
+          </svg>`,
+        'bird-canary': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="88" r="60" fill="#DFBE6F" opacity="0.18"/>
+            <path d="M42 136 Q110 124 180 134" stroke="#0B2B1D" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+            <path d="M84 108 L54 134 L82 122 Z" fill="#B0852B"/>
+            <path d="M80 108 C88 78 110 52 134 50 C148 49 156 58 158 68 L172 72 L158 79 C152 104 134 122 112 126 C92 130 82 120 80 108 Z" fill="#DFBE6F" stroke="#B0852B" stroke-width="1.5"/>
+            <path d="M98 86 C114 88 128 96 132 108 C114 114 98 106 98 86 Z" fill="#C89B3C" opacity="0.7"/>
+            <circle cx="146" cy="63" r="3.2" fill="#071D13"/>
+          </svg>`,
+        'bird-cucak': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="88" r="60" fill="#113F2B" opacity="0.12"/>
+            <path d="M38 136 Q110 124 182 136" stroke="#C89B3C" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M82 110 L48 138 L80 124 Z" fill="#113F2B"/>
+            <path d="M76 108 C88 76 114 50 138 50 C150 50 158 58 160 66 L176 72 L160 79 C154 104 136 122 112 126 C92 130 80 120 76 108 Z" fill="#19543B" stroke="#DFBE6F" stroke-width="1.5"/>
+            <path d="M134 62 C146 62 154 68 154 78 L138 80 Z" fill="#071D13"/>
+            <circle cx="146" cy="64" r="3.2" fill="#FAF9F6"/><circle cx="147" cy="64" r="1.5" fill="#071D13"/>
+          </svg>`,
+        'bird-kacer': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="88" r="60" fill="#0B2B1D" opacity="0.1"/>
+            <path d="M38 136 Q110 124 182 134" stroke="#C89B3C" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M84 108 L42 152 L78 130 Z" fill="#0B2B1D"/>
+            <path d="M76 108 C88 76 114 50 138 48 C150 47 158 56 160 64 L176 69 L160 76 C154 102 136 120 112 125 C92 129 80 119 76 108 Z" fill="#0B2B1D" stroke="#C89B3C" stroke-width="1.5"/>
+            <path d="M124 84 C138 88 146 100 140 116 C126 122 114 114 112 100 Z" fill="#FAF9F6"/>
+            <circle cx="146" cy="62" r="3.2" fill="#FAF9F6"/><circle cx="147" cy="62" r="1.5" fill="#071D13"/>
+          </svg>`,
+        'feed-voer': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="92" r="60" fill="#C89B3C" opacity="0.12"/>
+            <rect x="64" y="34" width="92" height="118" rx="14" fill="#113F2B" stroke="#DFBE6F" stroke-width="2"/>
+            <rect x="74" y="54" width="72" height="62" rx="8" fill="#FAF9F6"/>
+            <circle cx="110" cy="80" r="14" fill="#C89B3C"/>
+            <rect x="86" y="100" width="48" height="6" rx="3" fill="#0B2B1D" opacity="0.8"/>
+            <path d="M64 44 H156" stroke="#DFBE6F" stroke-width="2" stroke-dasharray="4 3"/>
+          </svg>`,
+        'feed-pellet': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="92" r="60" fill="#19543B" opacity="0.1"/>
+            <path d="M58 42 H162 L152 146 Q110 156 68 146 Z" fill="#0B2B1D" stroke="#C89B3C" stroke-width="2"/>
+            <path d="M72 72 H148 V116 H72 Z" rx="6" fill="#C89B3C"/>
+            <circle cx="94" cy="94" r="6" fill="#0B2B1D"/><circle cx="110" cy="94" r="6" fill="#0B2B1D"/><circle cx="126" cy="94" r="6" fill="#0B2B1D"/>
+            <path d="M58 42 Q110 28 162 42" stroke="#DFBE6F" stroke-width="2.5" fill="none"/>
+          </svg>`,
+        'feed-corn': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="92" r="60" fill="#DFBE6F" opacity="0.2"/>
+            <path d="M56 108 H164 Q156 148 110 148 Q64 148 56 108 Z" fill="#113F2B" stroke="#C89B3C" stroke-width="2"/>
+            <path d="M68 108 Q110 48 152 108 Z" fill="#DFBE6F"/>
+            <circle cx="95" cy="92" r="4" fill="#B0852B"/><circle cx="110" cy="80" r="4" fill="#B0852B"/><circle cx="124" cy="94" r="4" fill="#B0852B"/>
+            <circle cx="106" cy="98" r="3.5" fill="#C89B3C"/><circle cx="118" cy="86" r="3.5" fill="#C89B3C"/>
+          </svg>`,
+        'feed-seeds': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="92" r="60" fill="#C89B3C" opacity="0.14"/>
+            <rect x="66" y="38" width="88" height="110" rx="18" fill="#FAF9F6" stroke="#C89B3C" stroke-width="2.5"/>
+            <rect x="78" y="28" width="64" height="18" rx="6" fill="#0B2B1D"/>
+            <ellipse cx="94" cy="116" rx="7" ry="12" transform="rotate(-20 94 116)" fill="#C89B3C"/>
+            <ellipse cx="114" cy="120" rx="7" ry="12" transform="rotate(15 114 120)" fill="#113F2B"/>
+            <ellipse cx="130" cy="108" rx="6" ry="11" transform="rotate(-10 130 108)" fill="#DFBE6F"/>
+            <ellipse cx="104" cy="94" rx="6" ry="10" transform="rotate(25 104 94)" fill="#B0852B"/>
+            <ellipse cx="122" cy="86" rx="5" ry="9" fill="#0B2B1D"/>
+          </svg>`,
+        'vit-gacor': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="90" r="60" fill="#C89B3C" opacity="0.16"/>
+            <rect x="96" y="26" width="28" height="22" rx="4" fill="#0B2B1D"/>
+            <rect x="84" y="48" width="52" height="16" rx="4" fill="#C89B3C"/>
+            <rect x="76" y="64" width="68" height="86" rx="14" fill="#113F2B" stroke="#DFBE6F" stroke-width="2"/>
+            <rect x="86" y="84" width="48" height="46" rx="8" fill="#FAF9F6"/>
+            <path d="M110 92 L116 108 H104 Z" fill="#C89B3C"/>
+            <circle cx="110" cy="114" r="6" fill="#C89B3C"/>
+          </svg>`,
+        'vit-med': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="90" r="60" fill="#19543B" opacity="0.12"/>
+            <rect x="98" y="30" width="24" height="20" rx="4" fill="#C89B3C"/>
+            <rect x="78" y="50" width="64" height="98" rx="16" fill="#FAF9F6" stroke="#0B2B1D" stroke-width="2.5"/>
+            <rect x="92" y="78" width="36" height="36" rx="8" fill="#0B2B1D"/>
+            <path d="M110 86 V106 M100 96 H120" stroke="#DFBE6F" stroke-width="4" stroke-linecap="round"/>
+          </svg>`,
+        'cage-ebod': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="92" r="62" fill="#C89B3C" opacity="0.12"/>
+            <path d="M110 22 V38" stroke="#C89B3C" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="110" cy="20" r="5" fill="#DFBE6F"/>
+            <path d="M62 128 V84 A48 48 0 0 1 158 84 V128 Z" fill="none" stroke="#0B2B1D" stroke-width="3"/>
+            <path d="M86 42 V128 M110 36 V128 M134 42 V128" stroke="#0B2B1D" stroke-width="1.8" opacity="0.7"/>
+            <rect x="54" y="128" width="112" height="22" rx="6" fill="#113F2B" stroke="#DFBE6F" stroke-width="2"/>
+            <path d="M62 96 H158" stroke="#C89B3C" stroke-width="2.5"/>
+          </svg>`,
+        'cage-kosan': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="92" r="62" fill="#113F2B" opacity="0.08"/>
+            <path d="M110 24 V42" stroke="#B0852B" stroke-width="3" stroke-linecap="round"/>
+            <rect x="66" y="42" width="88" height="106" rx="6" fill="none" stroke="#0B2B1D" stroke-width="3.5"/>
+            <path d="M88 42 V148 M110 42 V148 M132 42 V148" stroke="#0B2B1D" stroke-width="1.8" opacity="0.65"/>
+            <rect x="60" y="132" width="100" height="18" rx="4" fill="#C89B3C"/>
+            <path d="M66 96 H154" stroke="#B0852B" stroke-width="2.5"/>
+          </svg>`,
+        'acc-bowl': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="95" r="56" fill="#C89B3C" opacity="0.14"/>
+            <ellipse cx="86" cy="108" rx="34" ry="12" fill="#DFBE6F"/>
+            <path d="M52 108 Q56 140 86 140 Q116 140 120 108 Z" fill="#FAF9F6" stroke="#C89B3C" stroke-width="2.5"/>
+            <ellipse cx="138" cy="86" rx="30" ry="10" fill="#113F2B"/>
+            <path d="M108 86 Q112 114 138 114 Q164 114 168 86 Z" fill="#0B2B1D" stroke="#DFBE6F" stroke-width="2"/>
+          </svg>`,
+        'acc-perch': `
+          <svg viewBox="0 0 220 180" class="w-full h-full drop-shadow-md">
+            <circle cx="110" cy="92" r="56" fill="#19543B" opacity="0.09"/>
+            <path d="M36 122 Q88 76 184 62" stroke="#0B2B1D" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M36 122 Q88 76 184 62" stroke="#C89B3C" stroke-width="4" stroke-linecap="round" stroke-dasharray="14 12" fill="none" opacity="0.7"/>
+            <path d="M126 78 Q144 54 162 48" stroke="#113F2B" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="166" cy="46" rx="10" ry="5" transform="rotate(-25 166 46)" fill="#C89B3C"/>
+          </svg>`
+      };
+      return svgs[type] || svgs['bird-murai'];
+    }
+
+    // Load localStorage data
+    let products = [...DEFAULT_PRODUCTS];
+    let cart = [];
+    let wishlist = [];
+
+    let state = {
+      category: 'Semua',
+      search: '',
+      promoOnly: false,
+      wishlistOnly: false,
+      sort: 'newest',
+      area: 'windusari'
+    };
+
+    function loadStorage() {
+      try {
+        const savedCart = JSON.parse(localStorage.getItem(STORAGE_KEYS.cart) || '[]');
+        const savedWish = JSON.parse(localStorage.getItem(STORAGE_KEYS.wishlist) || '[]');
+        const savedCustom = JSON.parse(localStorage.getItem(STORAGE_KEYS.customProducts) || '[]');
+        if (Array.isArray(savedCart)) cart = savedCart;
+        if (Array.isArray(savedWish)) wishlist = savedWish;
+        if (Array.isArray(savedCustom) && savedCustom.length) {
+          products = [...savedCustom, ...DEFAULT_PRODUCTS];
+        }
+      } catch (e) {
+        console.error('Gagal membaca localStorage:', e);
+      }
+    }
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+        localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist));
+      } catch (e) {}
+    }
+
+    function formatRp(num) {
+      return 'Rp ' + Number(num).toLocaleString('id-ID');
+    }
+
+    function getShippingCost(area) {
+      if (area === 'windusari') return 0;
+      if (area === 'magelang') return 15000;
+      return 35000;
+    }
+
+    // ==================== RENDER KATEGORI PILLS ====================
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.category === cat;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs font-semibold border transition ${
+              active
+                ? 'bg-emeraldDeep-900 text-champagne-300 border-emeraldDeep-900 shadow-sm'
+                : 'bg-ivory text-charcoal border-ivory-border hover:border-champagne-500 hover:bg-white'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    function selectCategoryAndScroll(cat) {
+      selectCategory(cat);
+      document.getElementById('koleksi').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function focusCatalogSearch() {
+      const input = document.getElementById('catalogSearchInput');
+      document.getElementById('koleksi').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => input.focus(), 400);
+    }
+
+    function handleSearch(val) {
+      state.search = val.trim().toLowerCase();
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val);
+      renderProducts();
+    }
+
+    function clearSearch() {
+      document.getElementById('catalogSearchInput').value = '';
+      handleSearch('');
+    }
+
+    function togglePromoFilter() {
+      state.promoOnly = !state.promoOnly;
+      const btn = document.getElementById('promoToggleBtn');
+      btn.className = `inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border transition ${
+        state.promoOnly
+          ? 'bg-champagne-500 text-emeraldDeep-950 border-champagne-500 shadow-sm'
+          : 'border-ivory-border bg-ivory text-charcoal hover:border-champagne-500'
+      }`;
+      renderProducts();
+    }
+
+    function toggleWishlistFilter() {
+      state.wishlistOnly = !state.wishlistOnly;
+      const btn = document.getElementById('wishlistToggleBtn');
+      btn.className = `inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border transition ${
+        state.wishlistOnly
+          ? 'bg-emeraldDeep-900 text-champagne-300 border-emeraldDeep-900 shadow-sm'
+          : 'border-ivory-border bg-ivory text-charcoal hover:border-champagne-500'
+      }`;
+      renderProducts();
+    }
+
+    function toggleWishlistFilterFromNav() {
+      if (!state.wishlistOnly) toggleWishlistFilter();
+      document.getElementById('koleksi').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function handleSort(val) {
+      state.sort = val;
+      renderProducts();
+    }
+
+    function resetAllFilters() {
+      state.category = 'Semua';
+      state.search = '';
+      state.promoOnly = false;
+      state.wishlistOnly = false;
+      state.sort = 'newest';
+      document.getElementById('catalogSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('sortSelect').value = 'newest';
+      document.getElementById('promoToggleBtn').className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border border-ivory-border bg-ivory text-charcoal hover:border-champagne-500 transition';
+      document.getElementById('wishlistToggleBtn').className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold border border-ivory-border bg-ivory text-charcoal hover:border-champagne-500 transition';
+      renderCategoryPills();
+      renderProducts();
+    }
+
+    // ==================== FILTER & RENDER PRODUK ====================
+    function getFilteredProducts() {
+      let list = [...products];
+      if (state.category !== 'Semua') list = list.filter(p => p.category === state.category);
+      if (state.search) {
+        list = list.filter(p =>
+          p.name.toLowerCase().includes(state.search) ||
+          p.category.toLowerCase().includes(state.search) ||
+          p.desc.toLowerCase().includes(state.search)
+        );
+      }
+      if (state.promoOnly) list = list.filter(p => p.isPromo);
+      if (state.wishlistOnly) list = list.filter(p => wishlist.includes(p.id));
+
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (state.sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+      else list.sort((a, b) => b.id - a.id);
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      const list = getFilteredProducts();
+
+      document.getElementById('productCount').textContent = list.length;
+      const labels = [];
+      if (state.category !== 'Semua') labels.push(state.category);
+      if (state.promoOnly) labels.push('Promo');
+      if (state.wishlistOnly) labels.push('Favorit');
+      document.getElementById('activeFilterLabel').textContent = labels.length ? `(${labels.join(' • ')})` : '';
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = list.map(p => {
+        const isWished = wishlist.includes(p.id);
+        return `
+          <article class="group bg-white rounded-3xl border border-ivory-border shadow-luxe hover:shadow-luxe-hover hover:border-champagne-400/70 transition-all duration-300 overflow-hidden flex flex-col">
+            <!-- Visual Area -->
+            <div onclick="openProductDetail(${p.id})" class="relative aspect-[4/3] bg-gradient-to-br from-ivory to-champagne-50/60 p-5 cursor-pointer overflow-hidden flex items-center justify-center border-b border-ivory-border/70">
+              <!-- Badge -->
+              <span class="absolute top-3.5 left-3.5 z-10 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase border ${
+                p.badge === 'Promo'
+                  ? 'bg-champagne-500 text-emeraldDeep-950 border-champagne-500'
+                  : p.badge === 'Eksklusif'
+                    ? 'bg-emeraldDeep-900 text-champagne-300 border-emeraldDeep-900'
+                    : 'bg-white text-emeraldDeep-900 border-ivory-border shadow-sm'
+              }">
+                ${p.badge}
+              </span>
+
+              <!-- Wishlist Button -->
+              <button
+                onclick="event.stopPropagation(); toggleWishlist(${p.id})"
+                class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/95 border border-ivory-border shadow-sm flex items-center justify-center hover:scale-110 transition"
+                title="${isWished ? 'Hapus dari Favorit' : 'Simpan ke Favorit'}"
+                aria-label="Favorit"
+              >
+                <i data-lucide="heart" class="w-4 h-4 ${isWished ? 'fill-red-500 text-red-500' : 'text-charcoal-muted'}"></i>
+              </button>
+
+              <!-- SVG Illustration -->
+              <div class="w-full h-full max-w-[200px] max-h-[160px] group-hover:scale-105 transition-transform duration-500">
+                ${getProductSVG(p.svgType)}
+              </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[11px] mb-1.5">
+                  <span class="font-semibold uppercase tracking-wider text-champagne-600">${p.category}</span>
+                  <span class="flex items-center gap-1 font-bold text-emeraldDeep-900">
+                    <i data-lucide="star" class="w-3.5 h-3.5 fill-champagne-500 text-champagne-500"></i> ${p.rating.toFixed(1)}
+                  </span>
+                </div>
+                <h3 onclick="openProductDetail(${p.id})" class="font-serif text-lg font-bold text-emeraldDeep-900 leading-snug cursor-pointer hover:text-champagne-600 transition line-clamp-2">
+                  ${p.name}
+                </h3>
+                <div class="mt-2.5 flex items-baseline gap-2 flex-wrap">
+                  <span class="font-serif text-xl font-bold text-emeraldDeep-900">${formatRp(p.price)}</span>
+                  ${p.oldPrice ? `<span class="text-xs text-charcoal-muted line-through">${formatRp(p.oldPrice)}</span>` : ''}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-5 gap-2 pt-3 border-t border-ivory-border/80">
+                <button
+                  onclick="openProductDetail(${p.id})"
+                  class="col-span-2 py-2.5 rounded-full border border-ivory-border hover:border-emeraldDeep-900 text-emeraldDeep-900 text-xs font-bold transition"
+                >
+                  Detail
+                </button>
+                <button
+                  onclick="addToCart(${p.id}, 1)"
+                  class="col-span-3 py-2.5 rounded-full bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold transition active:scale-95 flex items-center justify-center gap-1.5 shadow-sm"
+                >
+                  <i data-lucide="plus" class="w-3.5 h-3.5 text-champagne-400"></i> Keranjang
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // ==================== WISHLIST ====================
+    function toggleWishlist(productId) {
+      const p = products.find(i => i.id === productId);
+      if (!p) return;
+      if (wishlist.includes(productId)) {
+        wishlist = wishlist.filter(id => id !== productId);
+        showToast(`"${p.name}" dihapus dari favorit`);
+      } else {
+        wishlist.push(productId);
+        showToast(`"${p.name}" disimpan ke favorit`);
+      }
+      saveStorage();
+      updateBadges();
+      renderProducts();
+    }
+
+    function updateBadges() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalQty;
+      document.getElementById('drawerCartCount').textContent = totalQty;
+      document.getElementById('wishlistBadge').textContent = wishlist.length;
+    }
+
+    // ==================== DETAIL MODAL ====================
+    let detailQty = 1;
+    function openProductDetail(productId) {
+      const p = products.find(i => i.id === productId);
+      if (!p) return;
+      detailQty = 1;
+
+      const waAsk = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo BERKAH WINDUSARI PETSHOP, saya ingin bertanya mengenai produk: *${p.name}* (${formatRp(p.price)}).`)}`;
+
+      const specEntries = Object.entries(p.spec || {}).map(([k, v]) => `
+        <div class="bg-ivory rounded-xl px-3.5 py-2.5 border border-ivory-border">
+          <div class="text-[10px] uppercase tracking-wider text-charcoal-muted font-semibold">${k}</div>
+          <div class="text-xs font-bold text-emeraldDeep-900 mt-0.5">${v}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="grid md:grid-cols-2">
+          <div class="bg-gradient-to-br from-ivory to-champagne-50 p-8 sm:p-10 flex flex-col items-center justify-center md:rounded-l-[2rem] rounded-t-[2rem] md:rounded-tr-none border-b md:border-b-0 md:border-r border-ivory-border relative">
+            <span class="absolute top-5 left-5 px-3 py-1 rounded-full bg-emeraldDeep-900 text-champagne-300 text-[10px] font-bold uppercase tracking-wider">${p.badge}</span>
+            <div class="w-56 h-48">
+              ${getProductSVG(p.svgType)}
+            </div>
+          </div>
+
+          
